@@ -2,7 +2,7 @@
 name: Adaptive Chunk Threshold
 tools: [VLA, LeRobot, SmolVLA, SO-100, Python]
 # image: https://zixinyenu.github.io/assets/me499/0_profile.gif
-description: Designed the Adaptive Chunk Threshold algorithm to enhance the performance of the SmolVLA model for a specific task - picking up a moving object on a miniature conveyor belt. Introduced a strategy to tune the parameters of such algorithm efficiently.
+description: Designed the Adaptive Chunk Threshold algorithm to enhance the performance of the SmolVLA model for a specific task - picking up a moving object on a miniature conveyor belt.
 ---
 
 
@@ -33,7 +33,7 @@ Intuitively, choosing these two parameters adaptively could improve robotic mani
 
 -------------------------------------------------------------------------
 ### Overview
-This project analyzes that the action chunk threshold is important for robot manipulation tasks. Adaptive Chunk Threshold, an algorithm that exploits optical flow magnitude as the cue to adaptively select action chunk threshold. It aligns with intuition that a larger number of actions in a chunk should be kept when the observation state is changing smoothly, while a smaller number of actions in a chunk should be kept when the observation state is changing rapidly. As a result, a good balance between reactivity and consistency has been achieved, which is indicated by improved success rates for picking up an object moving in different velocities.
+This project analyzes that the action chunk threshold is important for robot manipulation tasks. Adaptive Chunk Threshold, an algorithm that exploits optical flow magnitude as the cue to adaptively select action chunk threshold. It aligns with intuition that a larger number of actions in a chunk should be kept when the observation state is changing smoothly, while a smaller number of actions in a chunk should be kept when the observation state is changing rapidly. As a result, a good balance between reactivity and consistency has been achieved, which is indicated by the improved success rates for picking up an object moving in different velocities.
 <br>
 
 
@@ -65,6 +65,7 @@ In order to enable the SmolVLA to pick up a moving object, the smolvla_base, a p
 - 4.59 cm/s
 - 5.49 cm/s
 - 6.40 cm/s
+
 The conveyor belt speed is measured by using a stopwatch.
 <br>
 
@@ -95,7 +96,35 @@ The clipped action chunk threshold computed for this moment is:
 <img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/clipped_function.png"/>
 <br>
 
-**5. Assessment on the Effectiveness of the Adaptive Chunk Threshold Algorithm**
+**5. Assessment on the Effectiveness of the Adaptive Chunk Threshold**
+<br>
+The improvement brought by Adaptive Chunk Threshold is assessed under four cases:
+- The conveyor belt operates at 3.69 cm/s: A case in the fine-tuning dataset
+- The conveyor belt operates at 4.59 cm/s: A case in the fine-tuning dataset
+- The conveyor belt operates at 5.49 cm/s: A case in the fine-tuning dataset
+- The conveyor belt operates at 7.55 cm/s: A case NOT in the fine-tuning dataset
+
+Adaptive Chunk Threshold is proven to improve the success rate in every cases.
+<br>
+
+* Without using Adaptive Chunk Threshold
+When Adaptive Chunk Threshold is not used, a search for the best combination of the two critical parameters `actions_per_chunk` and `chunk_size_threshold` leads to the optimal success rate.
+
+The best combination is found by trying different combinations. The results of the 3.69 cm/s case is reported in the following grid map as an example:
+<img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/grid_map_0369.png"/>
+
+When the conveyor belt is moving at 3.69 cm/s, 15 actions per chunk and a chunk size threshold of 0.50 leads to the best success rate 0.67. The optimal combinations for other cases can be found using the same manner. They are reported as follows:
+<img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/without_act.png"/>
+
+* Using Adaptive Chunk Threshold
+When Adaptive Chunk Theshold is used, the algorithm will select `chunk_size_threshold` automatically. The other parameters are:
+- Minimum threshold `min`: 0.40
+- Maximum threshold `max`: 0.60
+- Actions per chunk `actions_per_chunk`: 50
+- Optical Flow Period `fre`: 6
+
+The success rates are reported as follows:
+<img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/with_act.png"/>
 <br>
 
 
