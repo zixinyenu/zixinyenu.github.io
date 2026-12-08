@@ -52,8 +52,8 @@ and obstacle avoidance in a random environment. A training framework based on cu
 - One SO-100 follower arm and one SO-100 leader arm
 - One miniature convey belt
 - One red cube to be picked up
-- Two context camera (one on the top and one in the front): These cameras are placed to capture the environment and objects around the robot.
-- One wrist camera: This camera is placed on the wrist of the robot arm. It helps with fine-grained manipulation tasks, so that the robot can see if it’s holding an object correctly.
+- Two context camera (one on the top and one in the front): These Realsense cameras are placed to capture the environment and objects around the robot.
+- One wrist camera: This OpenCV camera is placed on the wrist of the robot arm. It helps with fine-grained manipulation tasks, so that the robot can see if it’s holding an object correctly.
 <img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/workspace.png"/>
 <br>
 
@@ -81,8 +81,17 @@ The graph below indicates there is a correlation between the velocity joint "wir
 
 **4. The Adaptive Chunk Threshold Algorithm**
 <br>
-Now a high level of randomness is added to the training process. The robot spawning, goal setting and obstacle placing are all random for each episode!
-<img src="{{ site.url }}{{ site.baseurl }}/assets/me499/0_p3_map_gen.gif"/>
+Before running the algorithm, there are 4 parameters that need to be given:
+- Minimum threshold `min`: The action chunk threshold to ensure a minimum percentage of an action chunk can be executed.
+- Maximum threshold `max`: The action chunk threshold to ensure no more than a maximum percentage of an action chunk can be executed.
+- Actions per chunk `actions_per_chunk`: The number of actions in a single action chunk.
+- Optical Flow Period `fre`: The number of frames played between two calculations of optical flow magnitude
+
+Suppose at time `t`, the ratio between optical flow magnitude at this moment and optical flow magnitude at last moment is:
+$$r_t = \frac{\rho_{t}}{\rho_{t-1}}$$
+
+The clipped action chunk threshold computed for this moment is:
+$$S_t^{CLIP} = clip(S_{t-1} \cdot r_t, min, max)$$
 <br>
 
 **5. Assessment on the Effectiveness of the Adaptive Chunk Threshold Algorithm**
