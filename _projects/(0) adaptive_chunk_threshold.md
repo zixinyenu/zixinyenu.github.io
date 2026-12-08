@@ -89,9 +89,8 @@ Now a high level of randomness is added to the training process. The robot spawn
 
 
 ### Future Scope 
-1. Implement More RL Algorithms: Due to the time constraint of the winter quarter, the development on this project by this post so far only has a span of 10 weeks. Most of the models across Phase 1 to Phase 3 were trained with PPO, some of them were also trained with A2C. Stable Baselines 3 provides optimized implementation of a great number of RL algorithms, which should definitely be tried on this topic.
-2. Deploy Trained Models on a Real TurtleBot3: The performance of trained models has only been verified in simulation. Model deployment on real robots is expected in the future.
-3. Train the Model in an Dynamic Environment: So far the training has only been conducted in many static environments, while the real world is highly dynamic. Moving objects can be added into the training environment in the future.
+1. Synthesis of Information From Multiple Cameras: In this project, only the video frame from the context camera on the top is used for optical flow magnitude calculation, while the context camera in the front and the gripper camera are left. Future work can focus on developing a paradigm to synthesize information from multiple video streams.
+2. Test Adaptive Chunk Threshold for Other Dynamical Tasks: In this project, only one dynamical task has been investigated: picking up an moving object on a miniature conveyor belt. This is just a narrow case, and other tasks should be involved to provide a better assessment on the proposed algorithm.
 
 ### Citations
-1. Dobrevski M, Skočaj D. Deep reinforcement learning for map-less goal-driven robot navigation. International Journal of Advanced Robotic Systems. 2021;18(1). doi:10.1177/1729881421992621
+1. Yuanchang Liang, Xiaobo Wang. Adaptive Action Chunking at Inference-time for Vision-Language-Action Models. CVPR, 2026. [Paper](https://arxiv.org/abs/2604.04161)
