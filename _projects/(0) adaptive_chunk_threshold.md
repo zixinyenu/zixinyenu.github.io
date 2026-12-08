@@ -1,13 +1,13 @@
 ---
-name: Adaptive Chunk
-tools: [Python, ROS 2, Gazebo, Stable Baselines 3, Gymnasium]
-image: https://zixinyenu.github.io/assets/me499/0_profile.gif
-description: Designed a curriculum learning strategy, built a training pipeline to implement multiple reinforcement learning algorithms and trained a model to achieve robot navigation and obstacle avoidance.
+name: Adaptive Chunk Threshold
+tools: [VLA, LeRobot, SmolVLA, SO-100, Python]
+# image: https://zixinyenu.github.io/assets/me499/0_profile.gif
+description: Designed the Adaptive Chunk Threshold algorithm to enhance the performance of the SmolVLA model for a specific task - picking up a moving object on a miniature conveyor belt. Introduced a strategy to tune the parameters of such algorithm efficiently.
 ---
 
 
 
-# Adaptive Chunk
+# Adaptive Chunk Threshold: A New Approach to Improve VLA Model Performance
 <br>
 
 
@@ -25,13 +25,9 @@ description: Designed a curriculum learning strategy, built a training pipeline 
 
 
 ### Motivation
-The deployment of mobile robots in real world is a challenging task, since the robots 
-are expected to safely navigate themselves in new or dynamic environments, where perserving 
-an explicit map can be impractical. Online pathfinding algorithms and SLAM algorithms have been 
-developed and optimized for a long time to solve this challenge. While recent years have seen 
-application of reinforcement learning recorded than any other time, the potential of applying RL 
-on mobile robots cannot be easily neglected. Therefore, a RL approach to robot navigation and obstacle 
-avoidance is presented in this project.
+When configuring the robot client for a Vision-Language-Aciton (VLA) model, there are two parameters that have critical influence on the model's performance: actions per chunk and chunk size threshold. They jointly determine how many actions in current action chunk will be executed, and how early the observation state will be sent to the policy server for the next inference. Executing more actions than what is needed may lead to unwanted robot behaviors, while executing too less may lead to jerky behaviors resulting from discontinuities between chunks. Sending the observation state too late can reduce the model's responsiveness to new information, while sending too early can increase the likelihood of mode-jumping.
+
+Intuitively, choosing these two parameters adaptively could improve robotic manipulation ability. However, VLA models demand fixed chunk length at inference time. Therefore, chunk size threshold becomes the focus in the newly proposed adaptive algorithm.
 <br>
 
 
