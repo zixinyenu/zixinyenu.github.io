@@ -48,36 +48,51 @@ and obstacle avoidance in a random environment. A training framework based on cu
 
 
 
-### Training Strategy: Curriculum Learning
-The mission of the desired model is doing **robot navigation** and **obstalce avoidance** in a static environment with **a high level of randomness**. Training a model to fulfill all these three elements requires a complicated environment and a complex reward function, which is a nightmare for debugging. Learning all of them at once is even more unrealistic, since the model can easily get stuck in any local optimum. Therefore the curriculum learning strategy is adopted for this project.
-
-Curriculum learning let the model to be trained on increasing difficulty. The model is going to learn the general principles from easier cases at early phases, and then be exposed to more complex and nuanced cases gradually at later phases to incorporate higher level information.
-
-This project is divided into the following three phases (six sub-phases).
+### Methodology
 <br>
 
-**Phase 1: Navigation in an Obstacle Free Environment**
-<br>
-* Phase 1.1: The robot is always spawned at the origin of the world frame at the beginning of each episode, with a default orientation where roll, pitch and yaw are all zero. A goal position is always given at x = 1.5, y = 0.0 and z = 0.0 for every episode. The robot should always move to the never-changing goal position in every episode at the end of the training.
+**Setting-up the Workspace**
+<br> The workspace consists of:
+- One SO-100 follower arm and one SO-100 leader arm
+- One miniature convey belt
+- One red cube to be picked up
+- Two context camera (one on the top and one in the front): These cameras are placed to capture the environment and objects around the robot.
+- One wrist camera: This camera is placed on the wrist of the robot arm. It helps with fine-grained manipulation tasks, so that the robot can see if it’s holding an object correctly.
 <img src="{{ site.url }}{{ site.baseurl }}/assets/me499/0_p11.gif"/>
 <br>
-* Phase 1.2: The spawning mechanism of the robot is the same as Phase 1.1. Now there are eight potential goal positions, which are on a circle centered at the spawning spot of the robot with a radius of 1.5. Each of them shares the same possibility of being the goal position of an episode. The model is expected to learn how to control the robot according to different relative bearings.
-<img src="{{ site.url }}{{ site.baseurl }}/assets/me499/0_p12.gif"/>
+
+**SmolVLA Fine-tuning**
 <br>
-* Phase 1.3: The spawning mechanism of the robot is still the same as Phase 1.1 and Phase 1.2. But now anywhere within the walls can be the goal positon of an episode. The model is expected to learn how to control the robot with regard to both range and relative bearing.
-<img src="{{ site.url }}{{ site.baseurl }}/assets/me499/0_p13.gif"/>
+In order to enable the SmolVLA to pick up a moving object, the smolvla_base, a pretrained 450M model, needs to be fine-tuned on collected data. The dataset for fine-tuning is collected by leader-follower teleoperation. Six datasets are collected to be merged together later, each corresponds to a different conveyor belt speed:
+- 1.60 cm/s
+- 2.63 cm/s
+- 3.69 cm/s
+- 4.59 cm/s
+- 5.49 cm/s
+- 6.40 cm/s
+The conveyor belt speed is measured by using a stopwatch.
 <br>
 
-**Phase 2 Navigation and Obstacle Avoidance in a Fixed Environment**
+**The Correlation Between Joint Velocity and Optical FLow Magnitude**
 <br>
-* Phase 2.1: The same setup as Phase 1.1, except the same obstalce is placed at the same spot for each episode. The robot should be able to navigate through the obstalce on its path to the goal position at the end of the training.
-<img src="{{ site.url }}{{ site.baseurl }}/assets/me499/0_p21.gif"/>
-<br>
-* Phase 2.2: The same setup as Phase 1.2, except there are eight obstalces on the map, and each of them is blocking a straight path to a goal position. The model is expected to learn how to react with many different combination of lidar reading.
-<img src="{{ site.url }}{{ site.baseurl }}/assets/me499/0_p22.gif"/>
+The chunk size threshold determines how many actions in the current chunk will be executed / when to send the observation state to the policy server for the next inference. Intuitively, a larger chunk size threshold value provides the robotic manipulation with more reactivity to environment but less consistency between chunks, while a smaller chunk size threshold value leads to more consistency but less reactivity.
+
+Such intuition gives inspiration that an adaptive algorithm can be designed to decide optimal chunk size threshold dynamically by exploiting some quantity that measures the changing rate of the observation state. In the VLA context, the observation state is multiple sources of videos. Therefore, optical flow magnitude is the target.
+
+The graph below indicates there is a correlation between the velocity joint "wirst flex" and optical flow magnitude obtained from two context cameras. The optical flow magnitude is found by calculating [Dense Optical Flow in OpenCV](https://opencv24-python-tutorials.readthedocs.io/en/latest/py_tutorials/py_video/py_lucas_kanade/py_lucas_kanade.html) and taking an average of all the pixels in a frame.
+<img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/joint_vel_optical_flow_mag.png"/>
 <br>
 
-**Phase 3 Navigation and Obstacle Avoidance in a Random Environment**
+**The Adaptive Chunk Threshold Algorithm**
+<br>
+Now a high level of randomness is added to the training process. The robot spawning, goal setting and obstacle placing are all random for each episode!
+<img src="{{ site.url }}{{ site.baseurl }}/assets/me499/0_p3_map_gen.gif"/>
+<br>
+* Phase 3.1: The robot can be spawned at anythere within the walls with an random orientation. The goal position can be set at anywhere within the walls as far as it does not collide with an obstalce. The obstalces for each episode have different shapes, positions and orientations. The model is expected to so general that it can handle a wide range of environments.
+<img src="{{ site.url }}{{ site.baseurl }}/assets/me499/0_profile.gif"/>
+<br>
+
+**Assessment on the Effectiveness of the Adaptive Chunk Threshold Algorithm**
 <br>
 Now a high level of randomness is added to the training process. The robot spawning, goal setting and obstacle placing are all random for each episode!
 <img src="{{ site.url }}{{ site.baseurl }}/assets/me499/0_p3_map_gen.gif"/>
@@ -89,7 +104,7 @@ Now a high level of randomness is added to the training process. The robot spawn
 
 
 ### Future Scope 
-1. Synthesis of Information From Multiple Cameras: In this project, only the video frame from the context camera on the top is used for optical flow magnitude calculation, while the context camera in the front and the gripper camera are left. Future work can focus on developing a paradigm to synthesize information from multiple video streams.
+1. Synthesis of Information From Multiple Cameras: In this project, only the video frame from the context camera on the top is used for optical flow magnitude calculation, while the context camera in the front and the wrist camera are left. Future work can focus on developing a paradigm to synthesize information from multiple video streams.
 2. Test Adaptive Chunk Threshold for Other Dynamical Tasks: In this project, only one dynamical task has been investigated: picking up an moving object on a miniature conveyor belt. This is just a narrow case, and other tasks should be involved to provide a better assessment on the proposed algorithm.
 
 ### Citations
