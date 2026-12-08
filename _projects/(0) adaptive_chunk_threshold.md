@@ -85,7 +85,6 @@ Before running the algorithm, there are 4 parameters that need to be given:
 - Minimum threshold `min`: The action chunk threshold to ensure a minimum percentage of an action chunk can be executed.
 - Maximum threshold `max`: The action chunk threshold to ensure no more than a maximum percentage of an action chunk can be executed.
 - Actions per chunk `actions_per_chunk`: The number of actions in a single action chunk.
-- Optical Flow Period `fre`: The number of frames played between two calculations of optical flow magnitude
 
 Suppose at time `t`, the ratio between optical flow magnitude at this moment and optical flow magnitude at last moment is:
 
@@ -121,7 +120,6 @@ When Adaptive Chunk Theshold is used, the algorithm will select `chunk_size_thre
 - Minimum threshold `min`: 0.40
 - Maximum threshold `max`: 0.60
 - Actions per chunk `actions_per_chunk`: 50
-- Optical Flow Period `fre`: 6
 
 The success rates are reported as follows:
 <img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/with_act.png"/>
