@@ -13,13 +13,13 @@ description: Designed the Adaptive Chunk Threshold algorithm to enhance the perf
 
 
 <p class="text-center">
-{% include elements/button.html link="https://github.com/zixinyenu/winter-project" text="GitHub" %}
+{% include elements/button.html link="https://google.com" text="GitHub" %}
 </p>
 
 
 
 ### Video demo
-{% include elements/video.html id="yf98pt72DS0" %}
+<!-- {% include elements/video.html id="yf98pt72DS0" %} -->
 <br>
 
 
@@ -33,8 +33,7 @@ Intuitively, choosing these two parameters adaptively could improve robotic mani
 
 -------------------------------------------------------------------------
 ### Overview
-This project aims to train a deep reinforcement learning model for TurbleBot 3 to perform navigation 
-and obstacle avoidance in a random environment. A training framework based on curriculum learning strategy as well as a training pipeline in simulated environment have been developed to achieve this goal. It is assumed that no priori information about the environment is given to the robot, but only distance, relative bearing and lidar readings are accessible.
+This project analyzes that the action chunk threshold is important for robot manipulation tasks. Adaptive Chunk Threshold, an algorithm that exploits optical flow magnitude as the cue to adaptively select action chunk threshold. It aligns with intuition that a larger number of actions in a chunk should be kept when the observation state is changing smoothly, while a smaller number of actions in a chunk should be kept when the observation state is changing rapidly. As a result, a good balance between reactivity and consistency has been achieved, which is indicated by improved success rates for picking up an object moving in different velocities.
 <br>
 
 
