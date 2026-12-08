@@ -106,7 +106,7 @@ The improvement brought by Adaptive Chunk Threshold is assessed under four cases
 Adaptive Chunk Threshold is proven to improve the success rate in every cases.
 <br>
 
-*** Without using Adaptive Chunk Threshold ***
+#### Without using Adaptive Chunk Threshold ####
 When Adaptive Chunk Threshold is not used, a search for the best combination of the two critical parameters `actions_per_chunk` and `chunk_size_threshold` leads to the optimal success rate.
 
 The best combination is found by trying different combinations. The results of the 3.69 cm/s case is reported in the following grid map as an example:
@@ -115,7 +115,7 @@ The best combination is found by trying different combinations. The results of t
 When the conveyor belt is moving at 3.69 cm/s, 15 actions per chunk and a chunk size threshold of 0.50 leads to the best success rate 0.67. The optimal combinations for other cases can be found using the same manner. They are reported as follows:
 <img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/without_act.png"/>
 
-*** Using Adaptive Chunk Threshold ***
+#### Using Adaptive Chunk Threshold ####
 When Adaptive Chunk Theshold is used, the algorithm will select `chunk_size_threshold` automatically. The other parameters are:
 - Minimum threshold `min`: 0.40
 - Maximum threshold `max`: 0.60
