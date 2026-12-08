@@ -47,7 +47,7 @@ and obstacle avoidance in a random environment. A training framework based on cu
 -------------------------------------------------------------------------
 ### Methodology
 
-**1. Setting-up the Workspace**
+**1. Workspace Setup**
 <br> The workspace consists of:
 - One SO-100 follower arm and one SO-100 leader arm
 - One miniature convey belt
@@ -88,10 +88,12 @@ Before running the algorithm, there are 4 parameters that need to be given:
 - Optical Flow Period `fre`: The number of frames played between two calculations of optical flow magnitude
 
 Suppose at time `t`, the ratio between optical flow magnitude at this moment and optical flow magnitude at last moment is:
-$$r_t = \frac{\rho_{t}}{\rho_{t-1}}$$
+
+<img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/ratio.png"/>
 
 The clipped action chunk threshold computed for this moment is:
-$$S_t^{CLIP} = clip(S_{t-1} \cdot r_t, min, max)$$
+
+<img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/clipped_function.png"/>
 <br>
 
 **5. Assessment on the Effectiveness of the Adaptive Chunk Threshold Algorithm**
