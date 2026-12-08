@@ -46,7 +46,7 @@ This project analyzes that the action chunk threshold is important for robot man
 -------------------------------------------------------------------------
 ### Methodology
 
-**1. Workspace Setup**
+#### 1. Workspace Setup
 <br> The workspace consists of:
 - One SO-100 follower arm and one SO-100 leader arm
 - One miniature convey belt
@@ -56,7 +56,7 @@ This project analyzes that the action chunk threshold is important for robot man
 <img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/workspace.png"/>
 <br>
 
-**2. SmolVLA Fine-tuning**
+#### 2. SmolVLA Fine-tuning
 <br>
 In order to enable the SmolVLA to pick up a moving object, the smolvla_base, a pretrained 450M model, needs to be fine-tuned on collected data. The dataset for fine-tuning is collected by leader-follower teleoperation. Six datasets are collected to be merged together later, each corresponds to a different conveyor belt speed:
 - 1.60 cm/s
@@ -69,7 +69,7 @@ In order to enable the SmolVLA to pick up a moving object, the smolvla_base, a p
 The conveyor belt speed is measured by using a stopwatch.
 <br>
 
-**3. The Correlation Between Joint Velocity and Optical FLow Magnitude**
+#### 3. The Correlation Between Joint Velocity and Optical FLow Magnitude
 <br>
 The chunk size threshold determines how many actions in the current chunk will be executed / when to send the observation state to the policy server for the next inference. Intuitively, a larger chunk size threshold value provides the robotic manipulation with more reactivity to environment but less consistency between chunks, while a smaller chunk size threshold value leads to more consistency but less reactivity.
 
@@ -79,7 +79,7 @@ The graph below indicates there is a correlation between the velocity joint "wir
 <img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/joint_vel_optical_flow_mag.png"/>
 <br>
 
-**4. The Adaptive Chunk Threshold Algorithm**
+#### 4. The Adaptive Chunk Threshold Algorithm
 <br>
 Before running the algorithm, there are 4 parameters that need to be given:
 - Minimum threshold `min`: The action chunk threshold to ensure a minimum percentage of an action chunk can be executed.
@@ -95,7 +95,7 @@ The clipped action chunk threshold computed for this moment is:
 <img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/clipped_function.png"/>
 <br>
 
-**5. Assessment on the Effectiveness of the Adaptive Chunk Threshold**
+#### 5. Assessment on the Effectiveness of the Adaptive Chunk Threshold
 <br>
 The improvement brought by Adaptive Chunk Threshold is assessed under four cases:
 - The conveyor belt operates at 3.69 cm/s: A case in the fine-tuning dataset
@@ -106,7 +106,7 @@ The improvement brought by Adaptive Chunk Threshold is assessed under four cases
 Adaptive Chunk Threshold is proven to improve the success rate in every cases.
 <br>
 
-#### Without using Adaptive Chunk Threshold ####
+##### Without using Adaptive Chunk Threshold
 When Adaptive Chunk Threshold is not used, a search for the best combination of the two critical parameters `actions_per_chunk` and `chunk_size_threshold` leads to the optimal success rate.
 
 The best combination is found by trying different combinations. The results of the 3.69 cm/s case is reported in the following grid map as an example:
@@ -115,7 +115,7 @@ The best combination is found by trying different combinations. The results of t
 When the conveyor belt is moving at 3.69 cm/s, 15 actions per chunk and a chunk size threshold of 0.50 leads to the best success rate 0.67. The optimal combinations for other cases can be found using the same manner. They are reported as follows:
 <img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/without_act.png"/>
 
-#### Using Adaptive Chunk Threshold ####
+##### Using Adaptive Chunk Threshold
 When Adaptive Chunk Theshold is used, the algorithm will select `chunk_size_threshold` automatically. The other parameters are:
 - Minimum threshold `min`: 0.40
 - Maximum threshold `max`: 0.60
