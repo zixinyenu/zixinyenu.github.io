@@ -40,10 +40,7 @@ and obstacle avoidance in a random environment. A training framework based on cu
 
 -------------------------------------------------------------------------
 ### Architecture
-* ROS 2: An open-source robotics middleware suite which provides a set of software frameworks for robot software development.
-* Gazebo: An open-source 3D robotics simulator.
-* Stable Baselines 3: A set of reliable implementations of reinforcement learning algorithms in PyTorch. It is the latest major version of Stable Baselines, which is an improved version of OpenAI Baselines.
-* Gymnasium: An API standard for reinforcement learning which helps create custom environment. It is a maintained fork of OpenAI’s Gym library.
+<img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/architecture.png"/>
 <br>
 
 
@@ -57,7 +54,7 @@ and obstacle avoidance in a random environment. A training framework based on cu
 - One red cube to be picked up
 - Two context camera (one on the top and one in the front): These cameras are placed to capture the environment and objects around the robot.
 - One wrist camera: This camera is placed on the wrist of the robot arm. It helps with fine-grained manipulation tasks, so that the robot can see if it’s holding an object correctly.
-<img src="{{ site.url }}{{ site.baseurl }}/assets/me499/0_p11.gif"/>
+<img src="{{ site.url }}{{ site.baseurl }}/assets/final_project/workspace.png"/>
 <br>
 
 **2. SmolVLA Fine-tuning**
@@ -87,17 +84,8 @@ The graph below indicates there is a correlation between the velocity joint "wir
 Now a high level of randomness is added to the training process. The robot spawning, goal setting and obstacle placing are all random for each episode!
 <img src="{{ site.url }}{{ site.baseurl }}/assets/me499/0_p3_map_gen.gif"/>
 <br>
-* Phase 3.1: The robot can be spawned at anythere within the walls with an random orientation. The goal position can be set at anywhere within the walls as far as it does not collide with an obstalce. The obstalces for each episode have different shapes, positions and orientations. The model is expected to so general that it can handle a wide range of environments.
-<img src="{{ site.url }}{{ site.baseurl }}/assets/me499/0_profile.gif"/>
-<br>
 
 **5. Assessment on the Effectiveness of the Adaptive Chunk Threshold Algorithm**
-<br>
-Now a high level of randomness is added to the training process. The robot spawning, goal setting and obstacle placing are all random for each episode!
-<img src="{{ site.url }}{{ site.baseurl }}/assets/me499/0_p3_map_gen.gif"/>
-<br>
-* Phase 3.1: The robot can be spawned at anythere within the walls with an random orientation. The goal position can be set at anywhere within the walls as far as it does not collide with an obstalce. The obstalces for each episode have different shapes, positions and orientations. The model is expected to so general that it can handle a wide range of environments.
-<img src="{{ site.url }}{{ site.baseurl }}/assets/me499/0_profile.gif"/>
 <br>
 
 
