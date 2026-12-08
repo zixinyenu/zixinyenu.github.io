@@ -39,7 +39,7 @@ and obstacle avoidance in a random environment. A training framework based on cu
 
 
 -------------------------------------------------------------------------
-### Software
+### Architecture
 * ROS 2: An open-source robotics middleware suite which provides a set of software frameworks for robot software development.
 * Gazebo: An open-source 3D robotics simulator.
 * Stable Baselines 3: A set of reliable implementations of reinforcement learning algorithms in PyTorch. It is the latest major version of Stable Baselines, which is an improved version of OpenAI Baselines.
