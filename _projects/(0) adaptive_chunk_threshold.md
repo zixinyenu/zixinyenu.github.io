@@ -13,7 +13,7 @@ description: Designed the Adaptive Chunk Threshold algorithm to enhance the perf
 
 
 <p class="text-center">
-{% include elements/button.html link="https://google.com" text="GitHub" %}
+{% include elements/button.html link="https://github.com/zixinyenu/lerobot.git" text="GitHub" %}
 </p>
 
 
