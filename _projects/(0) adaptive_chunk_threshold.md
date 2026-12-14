@@ -1,7 +1,7 @@
 ---
 name: Adaptive Chunk Threshold
 tools: [VLA, LeRobot, SmolVLA, SO-100, Python]
-# image: https://zixinyenu.github.io/assets/me499/0_profile.gif
+image: https://zixinyenu.github.io/assets/final_project/final_project.gif
 description: Designed the Adaptive Chunk Threshold algorithm to enhance the performance of the SmolVLA model for a specific task - picking up a moving object on a miniature conveyor belt.
 ---
 
