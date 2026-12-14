@@ -127,9 +127,9 @@ The success rates are reported as follows:
 
 
 -------------------------------------------------------------------------
-### Future Scope 
-1. Synthesis of Information From Multiple Cameras: In this project, only the video frame from the context camera on the top is used for optical flow magnitude calculation, while the context camera in the front and the wrist camera are left. Future work can focus on developing a paradigm to synthesize information from multiple video streams.
-2. Test Adaptive Chunk Threshold for Other Dynamical Tasks: In this project, only one dynamical task has been investigated: picking up an moving object on a miniature conveyor belt. This is just a narrow case, and other tasks should be involved to provide a better assessment on the proposed algorithm.
+### Future Scope
+1. Test Adaptive Chunk Threshold for Other Dynamical Tasks: In this project, only one dynamical task has been investigated: picking up an moving object on a miniature conveyor belt. This is just a narrow case, and other tasks should be involved to provide a better assessment on the proposed algorithm.
+2. Synthesis of Information From Multiple Cameras: In this project, only the video frame from the context camera on the top is used for optical flow magnitude calculation, while the context camera in the front and the wrist camera are left. Future work can focus on developing a paradigm to synthesize information from multiple video streams.
 
 
 -------------------------------------------------------------------------
